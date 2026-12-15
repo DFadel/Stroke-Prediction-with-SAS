@@ -1,0 +1,96 @@
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAIN      
+                                      Response Variable          stroke          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        26
+                                         Number of Observations Used        26
+
+                                                    Response Profile            
+                                           Probability modeled is stroke='1'    
+
+                                        Ordered Value  stroke    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                       8
+                                                    2  0                      18
+
+                                                Class Level Information                   
+
+                                                                    Design Variables
+                             Class           Value                                        
+                             --------------  ---------------  --------  --------  --------
+                             gender          Female                  1                    
+                                             Male                    0                    
+                             hypertension    0                       1                    
+                                             1                       0                    
+                             heart_disease   0                       1                    
+                                             1                       0                    
+                             ever_married    No                      1                    
+                                             Yes                     0                    
+                             work_type       Govt_job                1         0         0
+                                             Private                 0         1         0
+                                             Self-employed           0         0         1
+                                             children                0         0         0
+                             Residence_type  Rural                   1                    
+                                             Urban                   0                    
+                             smoking_status  Unknown                 1         0         0
+                                             formerly smoked         0         1         0
+                                             never smoked            0         0         1
+                                             smokes                  0         0         0
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 32.097
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               12.0285        14      0.6040
+
+                NOTE: No (additional) effects met the 0.05 significance level for entry into the model.
+
+                                        Analysis of Maximum Likelihood Estimates                 
+
+                       Parameter        DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                       ---------  --------  --------  --------------  ---------------  ----------
+                       Intercept         1   -0.8109          0.4249           3.6421      0.0563
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant       0.0  Somers' D     0.000
+                             Percent Discordant       0.0  Gamma             .
+                             Percent Tied           100.0  Tau-a         0.000
+                             Pairs                    144  c             0.500
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                             Table of F_stroke by I_stroke
+
+                                            F_stroke(From: stroke)
+                                                      I_stroke(Into: stroke)
+
+                                            Frequency|
+                                            Row Pct  |0       |  Total
+                                            ---------+--------+
+                                            0        |     18 |     18
+                                                     | 100.00 |
+                                            ---------+--------+
+                                            1        |      8 |      8
+                                                     | 100.00 |
+                                            ---------+--------+
+                                            Total          26       26
+

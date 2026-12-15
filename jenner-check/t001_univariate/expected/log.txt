@@ -1,0 +1,273 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Environment substitution: a 40-row sample of stroke-data-sas.csv replaces
+4             the PROC IMPORT of a local path; the analysis steps below are the author's. */
+5          data work.stroke;
+6          	infile datalines dsd dlm='|' truncover;
+7          	length id 8 gender $ 6 age 8 hypertension 8 heart_disease 8 ever_married $ 3
+8          		work_type $ 13 Residence_type $ 5 avg_glucose_level 8 bmi 8 smoking_status $ 16 stroke 8;
+9          	input id gender $ age hypertension heart_disease ever_married $ work_type $
+10         		Residence_type $ avg_glucose_level bmi smoking_status $ stroke;
+11         datalines;
+52         ;
+53         run;
+
+NOTE: The data set WORK.STROKE has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc stdize data=stroke out=stroke reponly method=median;
+56         run;
+NOTE: The data set WORK.STROKE has 40 observations and 12 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data stroke;
+59         	set stroke;
+60         	if gender='Other' then delete;
+61         run;
+
+NOTE: There were 40 observations read from the data set WORK.STROKE.
+NOTE: The data set WORK.STROKE has 39 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+62
+63         /* Variables quanti */
+64
+65         proc means data=stroke n nmiss min q1 mean q3 max;
+66         	var age avg_glucose_level bmi;
+67         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69         proc sgplot data=stroke;
+70         	histogram age/showbins;
+71         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+72
+73         proc sgplot data=stroke;
+74         	histogram avg_glucose_level/showbins;
+75         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+76
+77         proc sgplot data=stroke;
+78         	histogram bmi/showbins;
+79         run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+80
+81         /* Variables quali */
+82
+83         proc freq data=stroke;
+84         	tables gender hypertension heart_disease ever_married work_type
+85         			Residence_type smoking_status;
+86         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc freq data=stroke;
+89         	tables gender;
+90         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91
+92         data stroke;
+93         	set stroke;
+94         	if gender='Other' then delete;
+95         run;
+
+NOTE: There were 39 observations read from the data set WORK.STROKE.
+NOTE: The data set WORK.STROKE has 39 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+96
+97         proc freq data=stroke;
+98         	tables gender;
+99         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        proc sgplot data=stroke;
+102        	vbar gender/stat=percent;
+103        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+104
+105        proc freq data=stroke;
+106        	tables hypertension;
+107        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        proc sgplot data=stroke;
+110        	vbar hypertension/stat=percent;
+111        run;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+112
+113        proc freq data=stroke;
+114        	tables heart_disease;
+115        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117        proc sgplot data=stroke;
+118        	vbar heart_disease/stat=percent;
+119        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+120
+121        proc freq data=stroke;
+122        	tables ever_married;
+123        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124
+125        proc sgplot data=stroke;
+126        	vbar ever_married/stat=percent;
+127        run;
+NOTE: Listing image output written to ./ods_output/sgplot6.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+128
+129        proc freq data=stroke;
+130        	tables work_type;
+131        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        proc sgplot data=stroke;
+134        	vbar work_type/stat=percent;
+135        run;
+NOTE: Listing image output written to ./ods_output/sgplot7.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+136
+137        proc freq data=stroke;
+138        	tables Residence_type;
+139        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        proc sgplot data=stroke;
+142        	vbar Residence_type/stat=percent;
+143        run;
+NOTE: Listing image output written to ./ods_output/sgplot8.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+144
+145        proc freq data=stroke;
+146        	tables smoking_status;
+147        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149        proc sgplot data=stroke;
+150        	vbar smoking_status/stat=percent;
+151        run;
+NOTE: Listing image output written to ./ods_output/sgplot9.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+152
+153        /* Variable cible */
+154
+155        proc freq data=stroke;
+156        	tables stroke;
+157        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159        proc sgplot data=stroke;
+160        	vbar stroke/stat=percent;
+161        run;
+NOTE: Listing image output written to ./ods_output/sgplot10.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+162

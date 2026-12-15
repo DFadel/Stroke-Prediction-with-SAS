@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_logistic_stepwise",
+  "source_file": "Code/Stroke_model.sas",
+  "source_blob_sha": "c0b7fa5140e68798ada66647643d7436b42a8829",
+  "source_commit": "c9c755ee503cfbb27791d5479c8e494a830f91cf",
+  "notes": "Train/test split and stepwise PROC LOGISTIC with CLASS/param=ref plus the Score1 confusion table; local file= outputs dropped, 40-row inline sample."
+}

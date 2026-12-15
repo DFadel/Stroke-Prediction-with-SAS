@@ -1,0 +1,155 @@
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     1
+
+                                                  The MEANS Procedure
+
+ Variable              N    N Miss         Minimum    Lower Quartile            Mean    Upper Quartile         Maximum
+ ---------------------------------------------------------------------------------------------------------------------
+ age                  39         0      15.0000000        39.0000000      53.4358974        72.0000000      79.0000000
+ avg_glucose_level    39         0      55.2500000        78.4300000     114.1515385       134.4500000     233.9400000
+ bmi                  39         0      19.5000000        24.9000000      31.5358974        38.0000000      48.5000000
+ ---------------------------------------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          26       66.67            26        66.67
+                              Male            13       33.33            39       100.00
+
+                                                                    Cumulative    Cumulative
+                           hypertension    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          32       82.05            32        82.05
+                                      1           7       17.95            39       100.00
+
+                                                                     Cumulative    Cumulative
+                           heart_disease    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          36       92.31            36        92.31
+                                       1           3        7.69            39       100.00
+
+                                                                    Cumulative    Cumulative
+                           ever_married    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           No                     8       20.51             8        20.51
+                           Yes                   31       79.49            39       100.00
+
+                                                                     Cumulative    Cumulative
+                           work_type        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Govt_job                3        7.69             3         7.69
+                           Private                27       69.23            30        76.92
+                           Self-employed           8       20.51            38        97.44
+                           children                1        2.56            39       100.00
+
+                                                                     Cumulative    Cumulative
+                          Residence_type    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Rural                   20       51.28            20        51.28
+                          Urban                   19       48.72            39       100.00
+
+                                                                      Cumulative    Cumulative
+                          smoking_status     Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Unknown                  10       25.64            10        25.64
+                          formerly smoked           6       15.38            16        41.03
+                          never smoked             17       43.59            33        84.62
+                          smokes                    6       15.38            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          26       66.67            26        66.67
+                              Male            13       33.33            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              gender    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                              Female          26       66.67            26        66.67
+                              Male            13       33.33            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           hypertension    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      0          32       82.05            32        82.05
+                                      1           7       17.95            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           heart_disease    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       0          36       92.31            36        92.31
+                                       1           3        7.69            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                           ever_married    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           No                     8       20.51             8        20.51
+                           Yes                   31       79.49            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                           work_type        Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Govt_job                3        7.69             3         7.69
+                           Private                27       69.23            30        76.92
+                           Self-employed           8       20.51            38        97.44
+                           children                1        2.56            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     9
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          Residence_type    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          Rural                   20       51.28            20        51.28
+                          Urban                   19       48.72            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                      Cumulative    Cumulative
+                          smoking_status     Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          Unknown                  10       25.64            10        25.64
+                          formerly smoked           6       15.38            16        41.03
+                          never smoked             17       43.59            33        84.62
+                          smokes                    6       15.38            39       100.00
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              stroke    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   0          27       69.23            27        69.23
+                                   1          12       30.77            39       100.00
