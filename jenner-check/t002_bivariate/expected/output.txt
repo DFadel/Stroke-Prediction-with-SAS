@@ -1,0 +1,170 @@
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     1
+
+                                                  The MEANS Procedure
+
+                     N
+           stroke  Obs  Variable                Minimum  Lower Quartile          Mean        Median  Upper Quartile
+     --------------------------------------------------------------------------------------------------------------
+                0   27  age                  15.0000000      28.0000000    47.4444444    53.0000000      64.0000000
+                        avg_glucose_level    55.2500000      81.0500000   113.8025926    95.0400000     134.4500000
+                        bmi                  19.5000000      26.5000000    31.3222222    30.2500000      35.8000000
+
+                1   12  age                  39.0000000      56.0000000    66.9166667    73.0000000      78.0000000
+                        avg_glucose_level    58.5700000      72.1950000   114.9366667    97.8400000     136.4950000
+                        bmi                  20.5000000      24.1500000    32.0166667    30.2000000      41.9500000
+     --------------------------------------------------------------------------------------------------------------
+
+                                                   N
+                                         stroke  Obs  Variable                Maximum
+                                   --------------------------------------------------
+                                              0   27  age                  76.0000000
+                                                      avg_glucose_level   231.7200000
+                                                      bmi                  48.5000000
+
+                                              1   12  age                  79.0000000
+                                                      avg_glucose_level   233.9400000
+                                                      bmi                  45.7000000
+                                   --------------------------------------------------
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     2
+
+                                                   The FREQ Procedure
+
+                                               Table of stroke by gender
+
+                                          stroke     gender
+
+                                          Frequency|
+                                          Col Pct  |Female  |Male    |  Total
+                                          ---------+--------+--------+
+                                                 0 |     17 |     10 |     27
+                                                   |  65.38 |  76.92 |
+                                          ---------+--------+--------+
+                                                 1 |      9 |      3 |     12
+                                                   |  34.62 |  23.08 |
+                                          ---------+--------+--------+
+                                          Total          26       13       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     3
+
+                                                   The FREQ Procedure
+
+                                            Table of stroke by hypertension
+
+                                          stroke     hypertension
+
+                                          Frequency|
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     22 |      5 |     27
+                                                   |  68.75 |  71.43 |
+                                          ---------+--------+--------+
+                                                 1 |     10 |      2 |     12
+                                                   |  31.25 |  28.57 |
+                                          ---------+--------+--------+
+                                          Total          32        7       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     4
+
+                                                   The FREQ Procedure
+
+                                            Table of stroke by heart_disease
+
+                                          stroke     heart_disease
+
+                                          Frequency|
+                                          Col Pct  |       0|       1|  Total
+                                          ---------+--------+--------+
+                                                 0 |     24 |      3 |     27
+                                                   |  66.67 | 100.00 |
+                                          ---------+--------+--------+
+                                                 1 |     12 |      0 |     12
+                                                   |  33.33 |   0.00 |
+                                          ---------+--------+--------+
+                                          Total          36        3       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     5
+
+                                                   The FREQ Procedure
+
+                                            Table of stroke by ever_married
+
+                                          stroke     ever_married
+
+                                          Frequency|
+                                          Col Pct  |No      |Yes     |  Total
+                                          ---------+--------+--------+
+                                                 0 |      7 |     20 |     27
+                                                   |  87.50 |  64.52 |
+                                          ---------+--------+--------+
+                                                 1 |      1 |     11 |     12
+                                                   |  12.50 |  35.48 |
+                                          ---------+--------+--------+
+                                          Total           8       31       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     6
+
+                                                   The FREQ Procedure
+
+                                              Table of stroke by work_type
+
+                                 stroke     work_type
+
+                                 Frequency|
+                                 Col Pct  |Govt_job|Private |Self-emp|children|  Total
+                                          |        |        |loyed   |        |
+                                 ---------+--------+--------+--------+--------+
+                                        0 |      2 |     19 |      5 |      1 |     27
+                                          |  66.67 |  70.37 |  62.50 | 100.00 |
+                                 ---------+--------+--------+--------+--------+
+                                        1 |      1 |      8 |      3 |      0 |     12
+                                          |  33.33 |  29.63 |  37.50 |   0.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 Total           3       27        8        1       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     7
+
+                                                   The FREQ Procedure
+
+                                           Table of stroke by Residence_type
+
+                                          stroke     Residence_type
+
+                                          Frequency|
+                                          Col Pct  |Rural   |Urban   |  Total
+                                          ---------+--------+--------+
+                                                 0 |     15 |     12 |     27
+                                                   |  75.00 |  63.16 |
+                                          ---------+--------+--------+
+                                                 1 |      5 |      7 |     12
+                                                   |  25.00 |  36.84 |
+                                          ---------+--------+--------+
+                                          Total          20       19       39
+
+
+                                                   The Jenner System              08:07 Tuesday, December 15, 2026     8
+
+                                                   The FREQ Procedure
+
+                                           Table of stroke by smoking_status
+
+                                 stroke     smoking_status
+
+                                 Frequency|
+                                 Col Pct  |Unknown |formerly|never sm|smokes  |  Total
+                                          |        | smoked |oked    |        |
+                                 ---------+--------+--------+--------+--------+
+                                        0 |      8 |      4 |     11 |      4 |     27
+                                          |  80.00 |  66.67 |  64.71 |  66.67 |
+                                 ---------+--------+--------+--------+--------+
+                                        1 |      2 |      2 |      6 |      2 |     12
+                                          |  20.00 |  33.33 |  35.29 |  33.33 |
+                                 ---------+--------+--------+--------+--------+
+                                 Total          10        6       17        6       39
+

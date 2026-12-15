@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_bivariate",
+  "source_file": "Code/Stroke_bivariee.sas",
+  "source_blob_sha": "87a67666768375c92c2a2f5c8c46b3e9dafe90e9",
+  "source_commit": "c9c755ee503cfbb27791d5479c8e494a830f91cf",
+  "notes": "Bivariate analysis run unmodified on a 40-row inline sample of stroke-data-sas.csv, after the repo importation steps (STDIZE, delete gender Other)."
+}

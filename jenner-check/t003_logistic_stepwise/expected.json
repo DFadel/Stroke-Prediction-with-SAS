@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T08:07:37.601814Z",
+  "_captured_run_id": "r_20d0e4182f9d4d1b84f96a9d9c99e660",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.STROKE has 40 observations and 12 variables.",
+    "NOTE: PROCEDURE STDIZE used (Total process time):",
+    "NOTE: There were 40 observations read from the data set WORK.STROKE.",
+    "NOTE: The data set WORK.STROKE has 39 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

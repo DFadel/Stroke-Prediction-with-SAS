@@ -1,0 +1,169 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Environment substitution: a 40-row sample of stroke-data-sas.csv replaces
+4             the PROC IMPORT of a local path; the analysis steps below are the author's. */
+5          data work.stroke;
+6          	infile datalines dsd dlm='|' truncover;
+7          	length id 8 gender $ 6 age 8 hypertension 8 heart_disease 8 ever_married $ 3
+8          		work_type $ 13 Residence_type $ 5 avg_glucose_level 8 bmi 8 smoking_status $ 16 stroke 8;
+9          	input id gender $ age hypertension heart_disease ever_married $ work_type $
+10         		Residence_type $ avg_glucose_level bmi smoking_status $ stroke;
+11         datalines;
+52         ;
+53         run;
+
+NOTE: The data set WORK.STROKE has 40 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         proc stdize data=stroke out=stroke reponly method=median;
+56         run;
+NOTE: The data set WORK.STROKE has 40 observations and 12 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57
+58         data stroke;
+59         	set stroke;
+60         	if gender='Other' then delete;
+61         run;
+
+NOTE: There were 40 observations read from the data set WORK.STROKE.
+NOTE: The data set WORK.STROKE has 39 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+62
+63         data temp1 temp0;
+64         	set work.stroke;
+65         	n=ranuni(20);
+66         	if stroke=0 then output temp0;
+67         	else output temp1;
+68         run;
+
+NOTE: There were 39 observations read from the data set WORK.STROKE.
+NOTE: The data set WORK.TEMP1 has 12 observations and 13 variables.
+NOTE: The data set WORK.TEMP0 has 27 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+69
+70         data train0 test0;
+71         	set temp0 nobs=nobs;
+72         	if _n_ <=0.7*nobs then output train0;
+73         	else output test0;
+74         run;
+
+NOTE: There were 27 observations read from the data set WORK.TEMP0.
+NOTE: The data set WORK.TRAIN0 has 18 observations and 13 variables.
+NOTE: The data set WORK.TEST0 has 9 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+75
+76         data train1 test1;
+77         	set temp1 nobs=nobs;
+78         	if _n_ <=0.7*nobs then output train1;
+79         	else output test1;
+80         run;
+
+NOTE: There were 12 observations read from the data set WORK.TEMP1.
+NOTE: The data set WORK.TRAIN1 has 8 observations and 13 variables.
+NOTE: The data set WORK.TEST1 has 4 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+81
+82         data train;
+83         	set train0 train1;
+84         	drop n;
+85         run;
+
+NOTE: There were 18 observations read from the data set WORK.TRAIN0.
+NOTE: There were 8 observations read from the data set WORK.TRAIN1.
+NOTE: The data set WORK.TRAIN has 26 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+86
+87         data test;
+88         	set test0 test1;
+89         	drop n;
+90         run;
+
+NOTE: There were 9 observations read from the data set WORK.TEST0.
+NOTE: There were 4 observations read from the data set WORK.TEST1.
+NOTE: The data set WORK.TEST has 13 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+91
+92         proc sgplot data=train;
+93         	vbar stroke/ stat=percent;
+94         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.10 seconds
+      
+
+95
+96         proc sgplot data=test;
+97         	vbar stroke/ stat=percent;
+98         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+99
+100        /*Regression logistique */
+101
+102        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+103        proc logistic data=train descending plots=all outmodel=work.strokelogit;
+104        	class gender hypertension heart_disease ever_married work_type
+105        			Residence_type smoking_status
+106        		/param=ref;
+107        	model stroke(event='1') = age avg_glucose_level bmi
+108        					gender hypertension heart_disease ever_married
+109        					work_type Residence_type smoking_status
+110        		/selection=stepwise lackfit;
+111        	score out=Score1 ;
+112        run;
+NOTE: The data set WORK.SCORE1 has 26 observations and 16 variables.
+NOTE: The data set WORK.STROKELOGIT has 213 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.85 seconds
+      cpu time            0.85 seconds
+      
+
+113
+114        proc freq data=Score1;
+115        	tables F_stroke*I_stroke / nocol nocum nopercent senspec;
+116        run;
+NOTE: No statistics are computed for F_stroke * I_stroke because I_stroke has fewer than 2 nonmissing levels.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

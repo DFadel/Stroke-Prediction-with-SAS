@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_univariate",
+  "source_file": "Code/Stroke_univariée.sas",
+  "source_blob_sha": "6cfbdbe270ee3f010962b895d6ea68373111fcde",
+  "source_commit": "c9c755ee503cfbb27791d5479c8e494a830f91cf",
+  "notes": "Univariate section (PROC MEANS, FREQ, SGPLOT) with the PROC IMPORT replaced by a 40-row inline sample; STDIZE and the Other-gender delete from Stroke_importation.sas included."
+}
